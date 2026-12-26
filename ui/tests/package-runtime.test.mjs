@@ -19,7 +19,7 @@ test('packaged source version, archive hashes and bootstrap catalog agree withou
   const seed=join(root,'seed'),runtime=join(root,'runtime'),pkg=join(root,'plugin');
   await mkdir(join(seed,'assets'),{recursive:true});await mkdir(join(pkg,'ui'),{recursive:true});
   const version=JSON.parse(await readFile(join(ui,'../plugin.json'),'utf8')).version;
-  await writeFile(join(pkg,'plugin.json'),JSON.stringify({name:'cadcraft',version,repository:'https://github.com/full-aigc-plugins/cadcraft-plugin'}));
+  await writeFile(join(pkg,'plugin.json'),JSON.stringify({name:'cadcraft',version,repository:'https://github.com/full-work-plugins/cadcraft-plugin'}));
   await writeFile(join(seed,'assets.json'),JSON.stringify({name:'cadcraft',title:'CADCraft',version,assets:[]}));
   await writeFile(join(seed,'tools.json'),JSON.stringify(await engineTools()));
   await writeFile(join(seed,'panel.html'),'<!doctype html><html><body><script type="module">/* fixture-client */</script></body></html>');

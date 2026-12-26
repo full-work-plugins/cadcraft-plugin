@@ -5,29 +5,29 @@
       "name": "cadcraft",
       "source": {
         "source": "url",
-        "url": "https://github.com/full-aigc-plugins/cadcraft-plugin.git",
-        "ref": "v0.1.0-dev.20261111.1"
+        "url": "https://github.com/full-work-plugins/cadcraft-plugin.git",
+        "ref": "v0.2.4-dev.20261227.1"
       },
       "interface": {
-        "logo": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/cadcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
-        "displayName": "CADCraft（三维制图）",
+        "logo": "https://cdn.jsdelivr.net/gh/full-work-plugins/cadcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
+        "displayName": "CADCraft（二维制图）",
         "shortDescription": "Floor plans, hole patterns, dimensions and sheet output"
       },
-      "version": "0.1.0-dev.20261111.1",
-      "icon": "https://cdn.jsdelivr.net/gh/full-aigc-plugins/cadcraft-plugin@v0.1.0-dev.20261111.1/assets/official-logo.png",
+      "version": "0.2.4-dev.20261227.1",
+      "icon": "https://cdn.jsdelivr.net/gh/full-work-plugins/cadcraft-plugin@v0.2.4-dev.20261227.1/assets/official-logo.png",
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_USE"
       },
       "category": "Creativity",
       "description": "Floor plans, hole patterns, dimensioning, layer cleanup and sheet output. Millimeter coordinates, layers and plot scales are verifiable.",
-      "line": "full-aigc",
+      "line": "full-work",
       "componentTypes": [
         "ui"
       ]
     }
   ],
   "interface": {
-    "displayName": "CADCraft（三维制图）"
+    "displayName": "CADCraft（二维制图）"
   }
 }

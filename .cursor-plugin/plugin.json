@@ -1,0 +1,21 @@
+{
+  "name": "cadcraft",
+  "version": "0.2.4-dev.20261227.1",
+  "description": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
+  "author": {
+    "name": "PartMe.AI",
+    "url": "https://github.com/full-work-plugins"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/full-work-plugins/cadcraft-plugin",
+  "logo": "assets/official-logo.png",
+  "skills": "./skills/",
+  "mcpServers": {
+    "cadcraft-editor": {
+      "command": "node",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/ui/bootstrap.mjs"
+      ]
+    }
+  }
+}
