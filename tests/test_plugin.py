@@ -63,6 +63,17 @@ class PluginTests(unittest.TestCase):
         pinned = json.loads((ROOT / "skills.lock.json").read_text())["source_commit"]
         self.assertEqual(subprocess.run(["git", "-C", str(SKILLS_SOURCE), "merge-base", "--is-ancestor", pinned, commit]).returncode, 0)
 
+    def test_reference_is_checked_in_relocated_package(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as temp:
+            copied = Path(temp) / "cadcraft-plugin"
+            shutil.copytree(ROOT, copied, ignore=shutil.ignore_patterns(".git", "__pycache__", "node_modules", ".local", "dist"))
+            reference = copied / "skills/cadcraft-cli/references/faq-deep.md"
+            reference.write_text(reference.read_text() + "drift")
+            result = self.run_python(copied / "scripts/validate_package.py")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("skill resources differ", result.stderr)
+
     def test_relocated_package_validates_and_detects_tampered_skill(self):
         import shutil
 

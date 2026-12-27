@@ -4,35 +4,35 @@
   "skills": [
     {
       "name": "cadcraft-editor",
-      "sha256": "be7b1fe35b776ebe799fb4bdaf083123451c6341ef3dbee5d27e2dc3f3d81181"
+      "sha256": "60d8c1981afeab7c3b7b95333530ca2df55be6b2ee4897b87250b9fbc9f6701e"
     },
     {
       "name": "cadcraft-floor-plan",
-      "sha256": "557a182aab7be31b00f92dd01eea19ff49568060abfbb587be6211713d8e98b0"
+      "sha256": "286e140b4dfc5e93d3917474234350113806ba1ea87addd844f3ce2f811b8956"
     },
     {
       "name": "cadcraft-dimension-part",
-      "sha256": "6e236c5767e1a51574f07d2a640058bcd4cdc1c2453509abdfc5b9ddc0397d41"
+      "sha256": "f3b72e1587b1872def9e0ca23a2c9f086d15f64f4353050c8f157b798903bf9d"
     },
     {
       "name": "cadcraft-trace-reference",
-      "sha256": "ac348ba7122b2a106a6426d6fdcdedd4b3fec7b0166222ec2c6245a4cc24d1af"
+      "sha256": "7366a2df9c6d29584561bd2c3ade9b93cdfcb9f7fd1b2da58e5f3570ebc4bb99"
     },
     {
       "name": "cadcraft-layer-cleanup",
-      "sha256": "d4aeda1709c992b5550e1d64ddb5504303355618ecea42e6b30b7f4b771f8562"
+      "sha256": "b5bfe5c261ff261719b22bac5b13c8596925e881c680dc6da2623f5d436f7519"
     },
     {
       "name": "cadcraft-sheet-export",
-      "sha256": "df2b8ce929cc36e0f1c610a08dc71823c9bf62b738c5855f95ea902b768f19d5"
+      "sha256": "55f89bc40ee34cfa512da533f544bc8c777af19857bd7da2dfc1979288dfb27a"
     },
     {
       "name": "cadcraft-compare-revisions",
-      "sha256": "cda74b1db9f73bc7a4224f8e915447201a3edf31ec6234067d4393935597015d"
+      "sha256": "ffe1225bab316c461b72f9fc2537265764c688064bc6e61b8dc297bbbce668c0"
     },
     {
       "name": "cadcraft-bolt-circle",
-      "sha256": "df596d78f4db18106233f2d8b61bd8bb857de9d6b6082487e9b6e042329604ba"
+      "sha256": "81fbae988f3baf21a56e333bf11e7177aaeab4c7923e9fb7b53bc064bc1a4dd8"
     }
   ]
 }

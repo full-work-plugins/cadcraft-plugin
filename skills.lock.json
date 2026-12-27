@@ -1,10 +1,36 @@
 {
   "source": "full-aigc-skills/cadcraft-skills",
-  "source_version": "0.1.0-dev.0",
-  "source_commit": "7fe80b048f7c3a01d2244eaf5f01e41264a2aa55",
+  "source_version": "0.1.0-dev.20261227.1",
+  "source_commit": "3f96ac5f864861851ac3b98fdc35d0bf32c7faac",
   "skills_sha256": {
-    "cadcraft-use": "7a3d0638f2245e414420ac95363895252e6fc527f9bf11e482c6633215e5cfdb",
-    "cadcraft-cli": "331230390ec8561caa34f8b16a56c5684794f892000a2bb92b93e9e382eb7aa9",
-    "cadcraft-mcp": "bd63383695da499f5da712db8db686117a7f801d8ff8a48b6f126f41c541f488"
+    "cadcraft-use": "ec603a85ec881059701ba2cfdf4e31b55b456b6e9c9aee9bcbd6cbaaffa02313",
+    "cadcraft-cli": "b41930a44a106ea1c97bdf157d70bec61f28914fee66f497d0938b42ef8dc2a7",
+    "cadcraft-mcp": "fa29234a57c1686efd3a2a33109a34cb5ff2edb58114a5338f2ccb023a4e66b9"
+  },
+  "files_sha256": {
+    "skills/cadcraft-cli/SKILL.md": "b41930a44a106ea1c97bdf157d70bec61f28914fee66f497d0938b42ef8dc2a7",
+    "skills/cadcraft-cli/examples/correction.json": "32e84c32c34e7c794b75d8fc2efad79321e3601f598caad3b7018246c26a6845",
+    "skills/cadcraft-cli/examples/diagnosis.json": "3f63a2952dc231fd42fc7f29a2917cde1ec2ebb4ed27c1677a6ad9038a693de2",
+    "skills/cadcraft-cli/examples/handover.json": "aa5ca9823d49b48953e5fd8649a16e8ffcfed3a5118d34b8a35f6e9b5f5ed463",
+    "skills/cadcraft-cli/examples/recovery.json": "b8e46dc76d0e5e4576bf389d4f41f3fd7e8a5ba12d06db77097fcbc823713a7e",
+    "skills/cadcraft-cli/examples/review.json": "33370d51a9748da9fc89691cffec9df60e390b42512ba5a23f79bcf515b59c4c",
+    "skills/cadcraft-cli/references/anti-patterns.md": "f93db1cd477b1a1652c517c2e1b5904e4b5f30cc7fdd9cfbfa85cca3e001b617",
+    "skills/cadcraft-cli/references/faq-deep.md": "3c24e31c4b91676d1d3fccdd5d3965238e0714bd737301ede4e027c4285fbda8",
+    "skills/cadcraft-mcp/SKILL.md": "fa29234a57c1686efd3a2a33109a34cb5ff2edb58114a5338f2ccb023a4e66b9",
+    "skills/cadcraft-mcp/examples/correction.json": "6580c18e072fadb808b86758ed6acb89719e0129d52c3f28d649283beda412a4",
+    "skills/cadcraft-mcp/examples/diagnosis.json": "b9a11c626739e3518555614ce52df5e40b5d1f8c7d30a813b93ddc7681bd6ca2",
+    "skills/cadcraft-mcp/examples/handover.json": "86d0b49b059d02b553bb3c7bc856edee8a70eaf3066423fcbea3bb45caacf03e",
+    "skills/cadcraft-mcp/examples/recovery.json": "6b973346fe60d4e6ccce76a56b2ab1b72b3e89c8024d1e7cba4e425a52eb014c",
+    "skills/cadcraft-mcp/examples/review.json": "033a690121a6bceee57cb88eb0cf1bcc1f0b6fb1f8af04a0988642e56fd8da2c",
+    "skills/cadcraft-mcp/references/anti-patterns.md": "328d8944e6a78e552814e56ba92260af0c1bbf1b92dbf37b118b7aafddc7f4be",
+    "skills/cadcraft-mcp/references/faq-deep.md": "8c04160f8ed3afa9ed6807aa4a483eba68d831c67564d82188e3a33b3e86dca7",
+    "skills/cadcraft-use/SKILL.md": "ec603a85ec881059701ba2cfdf4e31b55b456b6e9c9aee9bcbd6cbaaffa02313",
+    "skills/cadcraft-use/examples/correction.json": "3a9a788e5005d9d117f89d6e7c21207bbb60e438f43190145daedec8508d1b0c",
+    "skills/cadcraft-use/examples/diagnosis.json": "25b357205e69f6acf9a26c5cf2dbd90cda0a26e153d2910e7098b3c74ad17c6c",
+    "skills/cadcraft-use/examples/handover.json": "cd06308a3b94bfcb20c0e630404ff0372c039c3427206cbe615795a9e237b8b7",
+    "skills/cadcraft-use/examples/recovery.json": "852b0451d15804f5aca3a739613986a677f7aaa9eb88cf811c8f0155db61e5aa",
+    "skills/cadcraft-use/examples/review.json": "49302413af7969f1bbf1c2be6b81388b457882981364d8fb5b59b5309af45f4e",
+    "skills/cadcraft-use/references/anti-patterns.md": "3937b08617a2edf6c56e6071e9e1ae75c476ee7576a30fcc20d6129eb45686ec",
+    "skills/cadcraft-use/references/faq-deep.md": "f44c45a463ddf9c78a58231c13f429b6b82be2762b57ce1d132890abd98e44b3"
   }
 }

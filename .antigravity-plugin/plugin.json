@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "cadcraft",
-  "version": "0.2.4-dev.20261227.1",
+  "version": "0.2.4-dev.20261227.2",
   "description": "画房间平面、法兰孔系和零件标注：毫米坐标、图层与出图比例都能逐项复核。",
   "displayName": "CADCraft（二维制图）",
   "logo": "assets/official-logo.png",

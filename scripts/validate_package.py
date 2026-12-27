@@ -59,6 +59,15 @@ def main() -> None:
         require(hashlib.sha256(skill.read_bytes()).hexdigest() == expected, f"skill digest differs: {name}")
         require(skill.read_text(encoding="utf-8").startswith(f"---\nname: {name}\n"), f"invalid skill name: {name}")
         require(len(skill.read_text(encoding="utf-8").splitlines()) < 500, f"skill too long: {name}")
+    resources = {}
+    for name in hashes:
+        base = ROOT / "skills" / name
+        require(not base.is_symlink(), "skill symlink: " + name)
+        for path in base.rglob("*"):
+            require(not path.is_symlink(), "unsafe skill resource: " + str(path))
+            if path.is_file() and path.name != ".DS_Store" and "__pycache__" not in path.parts:
+                resources[path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    require(resources == lock.get("files_sha256"), "skill resources differ from pinned source")
     print("CADCraft plugin package valid")
 
 

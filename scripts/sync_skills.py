@@ -4,8 +4,8 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -34,33 +34,56 @@ def main() -> int:
     expected = [f"./skills/{name}" for name in SKILLS]
     if not isinstance(manifest.get("skills"), list) or not set(expected) <= set(manifest["skills"]):
         raise ValueError("skill source manifest differs from the supported skill set")
-    hashes = {}
-    for name in SKILLS:
-        src = source / "skills" / name / "SKILL.md"
-        if not src.is_file():
-            raise ValueError(f"missing source skill: {name}")
-        hashes[name] = digest(src)
-    lock = {"source": "full-aigc-skills/cadcraft-skills", "source_version": manifest["version"], "source_commit": revision.stdout.strip(), "skills_sha256": hashes}
+    def snapshot(commit):
+        # 仅从指定提交读取受控文件，不带入工作区缓存或未跟踪资料。
+        if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+            raise ValueError("invalid skills revision")
+        records = subprocess.check_output(["git", "-C", str(source), "ls-tree", "-rz", commit, "--",
+                                           *["skills/" + name for name in SKILLS]])
+        files = {}
+        for record in records.split(b"\0"):
+            if not record:
+                continue
+            entry, path = record.decode().split("\t", 1)
+            mode, kind, oid = entry.split()
+            parts = Path(path).parts
+            if (mode not in ("100644", "100755") or kind != "blob" or len(parts) < 3
+                    or parts[0] != "skills" or parts[1] not in SKILLS or ".." in parts):
+                raise ValueError("unexpected skill entry: " + path)
+            files[path] = (subprocess.check_output(["git", "-C", str(source), "cat-file", "blob", oid]), mode)
+        return files
+
+    def identity(files, version, commit):
+        hashes = {path: hashlib.sha256(data).hexdigest() for path, (data, _) in files.items()}
+        entries = {name: hashes["skills/" + name + "/SKILL.md"] for name in SKILLS}
+        return {"source": "full-aigc-skills/cadcraft-skills", "source_version": version,
+                "source_commit": commit, "skills_sha256": entries, "files_sha256": hashes}
+
     lock_path = ROOT / "skills.lock.json"
     if args.check:
         pinned = json.loads(lock_path.read_text(encoding="utf-8"))
-        def at_pin(path):
-            r = subprocess.run(["git", "-C", str(source), "show", pinned["source_commit"] + ":" + path], capture_output=True, check=False)
-            if r.returncode:raise ValueError("pinned source revision unavailable: " + path)
-            return r.stdout
-        pinned_manifest = json.loads(at_pin(".claude-plugin/plugin.json"))
-        if pinned.get("source") != "full-aigc-skills/cadcraft-skills" or pinned.get("source_version") != pinned_manifest["version"]:
+        commit = pinned["source_commit"]
+        files = snapshot(commit)
+        pinned_manifest = json.loads(subprocess.check_output(
+            ["git", "-C", str(source), "show", commit + ":.claude-plugin/plugin.json"]))
+        if pinned != identity(files, pinned_manifest["version"], commit):
             raise ValueError("source lock identity/version mismatch")
-        for name in SKILLS:
-            source_hash = hashlib.sha256(at_pin("skills/" + name + "/SKILL.md")).hexdigest()
-            target = ROOT / "skills" / name / "SKILL.md"
-            if pinned["skills_sha256"].get(name) != source_hash or not target.is_file() or digest(target) != source_hash:
-                raise ValueError(f"plugin skill differs from pinned source: {name}")
     else:
-        for name in SKILLS:
-            target = ROOT / "skills" / name / "SKILL.md"
+        commit = revision.stdout.strip()
+        files = snapshot(commit)
+        lock = identity(files, manifest["version"], commit)
+    for path, (contents, mode) in files.items():
+        target = ROOT / path
+        if target.is_symlink() or target.resolve() != target:
+            raise ValueError("unsafe destination: " + path)
+        if args.check:
+            if not target.is_file() or target.read_bytes() != contents:
+                raise ValueError("plugin skill differs from pinned source: " + path)
+        else:
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source / "skills" / name / "SKILL.md", target)
+            target.write_bytes(contents)
+            target.chmod(0o755 if mode == "100755" else 0o644)
+    if not args.check:
         lock_path.write_text(json.dumps(lock, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("CADCraft skills synchronized" if not args.check else "CADCraft skills match pinned source")
     return 0
@@ -69,6 +92,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError, json.JSONDecodeError) as exc:
         print(f"cadcraft-plugin: {exc}", file=sys.stderr)
         sys.exit(1)
